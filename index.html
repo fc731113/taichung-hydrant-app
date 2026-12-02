@@ -393,6 +393,29 @@
       });
     }
 
+    async function refreshCounter(increment = false) {
+      const baseUrl = APP_CONFIG.counterUrl;
+      if (!baseUrl) return;
+      const el = document.getElementById('totalHits');
+      try {
+        const sep = baseUrl.includes('?') ? '&' : '?';
+        const url = `${baseUrl}${sep}city=${encodeURIComponent(APP_CONFIG.city || '台中市')}&app=${encodeURIComponent(APP_CONFIG.title || '台中水源查詢')}&action=${increment ? 'hit' : 'get'}&_t=${Date.now()}`;
+        const resp = await fetch(url, { cache: 'no-cache' });
+        const rawText = (await resp.text()).trim();
+        let val = null;
+        try {
+          const json = JSON.parse(rawText);
+          val = json.total ?? json.count ?? json.hits ?? json.value ?? null;
+        } catch {
+          const m = rawText.match(/\d[\d,]*/);
+          if (m) val = parseInt(m[0].replace(/,/g, ''), 10);
+        }
+        if (el && val !== null && !Number.isNaN(Number(val))) {
+          el.textContent = Number(val).toLocaleString();
+        }
+      } catch {}
+    }
+
     function renderHydrants(centerLat, centerLng, label) {
       const found = [];
       for (const h of hydrants) {
@@ -403,6 +426,7 @@
       const top = found.slice(0, MAX_RESULTS);
 
       renderMap(centerLat, centerLng, label, top);
+      refreshCounter(true);
 
       const meta = document.getElementById('resultMeta');
       const listEl = document.getElementById('hydrantList');
@@ -563,7 +587,7 @@
     async function updateDistrictCacheBadges() {
       const grid = document.getElementById('distGrid');
       if (!('caches' in window)) return;
-      const cache = await caches.open('hydrant-addr-v2');
+      const cache = await caches.open('hydrant-addr-v3');
       for (const btn of grid.querySelectorAll('.dist-chip')) {
         const d = btn.dataset.dist;
         const hit = await cache.match(`./data/addr/${encodeURIComponent(d)}.json`);
@@ -647,9 +671,7 @@
         document.getElementById('dbCount').textContent = '載入失敗';
       }
 
-      if (APP_CONFIG.counterUrl) {
-        fetch(APP_CONFIG.counterUrl, { mode: 'no-cors' }).catch(() => {});
-      }
+      refreshCounter(false);
 
       document.getElementById('gpsBtn').addEventListener('click', startGps);
       document.getElementById('addrSearchBtn').addEventListener('click', searchAddress);
