@@ -1,5 +1,5 @@
-const CORE_CACHE = 'hydrant-map-core-v1';
-const ADDR_CACHE = 'hydrant-addr-v1';
+const CORE_CACHE = 'hydrant-map-core-v2';
+const ADDR_CACHE = 'hydrant-addr-v2';
 
 const CORE_ASSETS = [
   './',
