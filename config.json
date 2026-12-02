@@ -1,0 +1,48 @@
+{
+  "city": "台中市",
+  "title": "台中水源查詢",
+  "subtitle": "消防栓極速定位系統",
+  "defaultCenter": [
+    24.1477,
+    120.6736
+  ],
+  "defaultDistrict": "西屯區",
+  "districts": [
+    "中區",
+    "東區",
+    "南區",
+    "西區",
+    "北區",
+    "北屯區",
+    "西屯區",
+    "南屯區",
+    "太平區",
+    "大里區",
+    "霧峰區",
+    "烏日區",
+    "豐原區",
+    "后里區",
+    "石岡區",
+    "東勢區",
+    "和平區",
+    "新社區",
+    "潭子區",
+    "大雅區",
+    "神岡區",
+    "大肚區",
+    "沙鹿區",
+    "龍井區",
+    "梧棲區",
+    "清水區",
+    "大甲區",
+    "外埔區",
+    "大安區"
+  ],
+  "counterUrl": "https://script.google.com/macros/s/AKfycbxKVrtzLM1rvpBSJMIniZWxivydTqd8aLaLf_iPQqoXkAdbPXXEA0ZWJYwP-f9IQFeSyw/exec",
+  "typoPhraseMap": [
+    [
+      "台",
+      "臺"
+    ]
+  ]
+}
