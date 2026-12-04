@@ -1,7 +1,9 @@
 {
-  "city": "台中市",
-  "title": "台中水源查詢",
+  "city": "臺中市",
+  "title": "臺中水源查詢",
   "subtitle": "消防栓極速定位系統",
+  "version": "v2.1.0",
+  "updatedAt": "2026/12/04",
   "defaultCenter": [
     24.1477,
     120.6736
