@@ -1,5 +1,5 @@
-const CORE_CACHE = 'hydrant-map-core-v3';
-const ADDR_CACHE = 'hydrant-addr-v3';
+const CORE_CACHE = 'hydrant-map-core-v4';
+const ADDR_CACHE = 'hydrant-addr-v4';
 
 const CORE_ASSETS = [
   './',
@@ -37,6 +37,7 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
+  // 行政區門牌 JSON：快取優先（查過即存，離線可用）
   if (url.pathname.includes('/data/addr/')) {
     event.respondWith(
       caches.open(ADDR_CACHE).then(async (cache) => {
@@ -50,15 +51,18 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // 核心檔案與消防栓資料：網路優先（抓到新版順便更新快取，離線/失敗退回快取）
   event.respondWith(
     caches.open(CORE_CACHE).then(async (cache) => {
-      const cached = await cache.match(event.request);
-      if (cached) return cached;
       try {
         const response = await fetch(event.request);
-        if (response && response.ok) cache.put(event.request, response.clone());
+        if (response && response.ok) {
+          cache.put(event.request, response.clone());
+        }
         return response;
       } catch (err) {
+        const cached = await cache.match(event.request);
+        if (cached) return cached;
         if (event.request.mode === 'navigate') return cache.match('./index.html');
         throw err;
       }
