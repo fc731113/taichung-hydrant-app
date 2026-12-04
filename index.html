@@ -67,12 +67,12 @@
     .panel { display: none; flex-direction: column; gap: 10px; }
     .panel.active { display: flex; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; }
-    select, input {
+    select, input, textarea {
       background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px; font-size: 0.95rem; outline: none;
+      border-radius: 10px; padding: 12px; font-size: 0.95rem; outline: none; font-family: inherit;
     }
     select { min-width: 120px; }
-    input { flex: 1; min-width: 180px; }
+    input, textarea { flex: 1; min-width: 180px; }
     .primary-btn {
       padding: 12px 16px; border: none; border-radius: 10px;
       background: var(--accent-2); color: #fff; font-weight: 800; font-size: 0.95rem; cursor: pointer;
@@ -160,7 +160,10 @@
     .footer-meta {
       font-size: 0.75rem; color: var(--muted); opacity: 0.88;
     }
-    footer a { color: #38bdf8; text-decoration: none; font-weight: 700; }
+    footer a, .footer-link-btn {
+      background: none; border: none; padding: 0; color: #38bdf8;
+      text-decoration: none; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -242,6 +245,22 @@
     </div>
   </div>
 
+  <div id="suggestModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>系統建議與圖資回報</h2>
+        <button id="closeSuggestBtn" class="modal-close" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="hint">歡迎回報缺栓、門牌偏差、錯字或操作建議（系統設計 BY 臺南消防 保舜）。</div>
+        <input id="suggestSender" type="text" placeholder="單位／稱呼（選填，例：臺中分隊／外勤人員）" autocomplete="off" />
+        <textarea id="suggestText" rows="4" placeholder="請輸入建議內容或問題描述..."></textarea>
+        <button id="submitSuggestBtn" class="primary-btn" type="button">送出建議</button>
+        <div id="suggestMsg" class="hint"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="helpModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -263,6 +282,8 @@
       <span>全體累計查詢：<strong id="totalHits">--</strong> 次</span>
       <span>｜</span>
       <a href="#" id="openHelpLink">使用說明</a>
+      <span>｜</span>
+      <button id="openSuggestBtn" class="footer-link-btn" type="button">系統建議</button>
     </div>
     <div id="appMetaInfo" class="footer-meta">版本：v2.1.0 ｜ 資料更新：讀取中...</div>
   </footer>
@@ -461,6 +482,47 @@
           el.textContent = Number(val).toLocaleString();
         }
       } catch {}
+    }
+
+    async function submitSuggestion() {
+      const sender = document.getElementById('suggestSender').value.trim();
+      const message = document.getElementById('suggestText').value.trim();
+      const msgEl = document.getElementById('suggestMsg');
+      const btn = document.getElementById('submitSuggestBtn');
+      const modal = document.getElementById('suggestModal');
+      const baseUrl = APP_CONFIG.counterUrl;
+
+      if (!message) {
+        msgEl.textContent = '請先輸入建議內容。';
+        return;
+      }
+      if (!baseUrl) {
+        msgEl.textContent = '尚未設定回饋後端網址。';
+        return;
+      }
+
+      btn.disabled = true;
+      msgEl.textContent = '傳送中...';
+
+      try {
+        const sep = baseUrl.includes('?') ? '&' : '?';
+        const qs = new URLSearchParams({
+          action: 'suggest',
+          city: APP_CONFIG.city || '臺中市',
+          version: APP_CONFIG.version || APP_VERSION,
+          sender,
+          message,
+          _t: String(Date.now())
+        });
+        await fetch(`${baseUrl}${sep}${qs.toString()}`, { mode: 'no-cors', cache: 'no-store' });
+        document.getElementById('suggestText').value = '';
+        msgEl.textContent = '已送出，感謝你的建議！';
+        setTimeout(() => modal.classList.remove('open'), 900);
+      } catch (_) {
+        msgEl.textContent = '目前無法連線，請確認網路狀態後再試一次。';
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     function renderHydrants(centerLat, centerLng, label) {
@@ -740,6 +802,15 @@
         document.getElementById('panelCoord').classList.add('active');
         document.getElementById('panelAddr').classList.remove('active');
       });
+
+      const suggestModal = document.getElementById('suggestModal');
+      document.getElementById('openSuggestBtn').addEventListener('click', () => {
+        document.getElementById('suggestMsg').textContent = '';
+        suggestModal.classList.add('open');
+      });
+      document.getElementById('closeSuggestBtn').addEventListener('click', () => suggestModal.classList.remove('open'));
+      suggestModal.addEventListener('click', (e) => { if (e.target === suggestModal) suggestModal.classList.remove('open'); });
+      document.getElementById('submitSuggestBtn').addEventListener('click', submitSuggestion);
 
       const helpModal = document.getElementById('helpModal');
       document.getElementById('openHelpLink').addEventListener('click', (e) => {
