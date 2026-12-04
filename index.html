@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b0f19" />
-  <title>台中水源查詢</title>
+  <title>臺中水源查詢</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./assets/icon-192.png" />
   <link rel="apple-touch-icon" href="./assets/icon-192.png" />
@@ -150,10 +150,17 @@
     .progress-bar { width: 100%; height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; background: var(--green); transition: width 0.2s; }
     footer {
-      border-top: 1px solid var(--border); margin-top: 16px; padding: 14px;
-      text-align: center; font-size: 0.78rem; color: var(--muted);
+      border-top: 1px solid var(--border); margin-top: 16px; padding: 14px 14px 24px;
+      text-align: center; font-size: 0.8rem; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
     }
-    footer a { color: #38bdf8; text-decoration: none; }
+    .footer-row {
+      display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px;
+    }
+    .footer-meta {
+      font-size: 0.75rem; color: var(--muted); opacity: 0.88;
+    }
+    footer a { color: #38bdf8; text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -161,7 +168,7 @@
     <div class="brand">
       <img id="unitLogo" src="./assets/unit-logo.png" alt="Logo" onerror="this.style.display='none'" />
       <div>
-        <span id="appTitle" class="brand-title">台中水源查詢</span>
+        <span id="appTitle" class="brand-title">臺中水源查詢</span>
         <span id="appSub" class="brand-sub">消防栓極速定位系統</span>
       </div>
     </div>
@@ -221,11 +228,11 @@
   <div id="packModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h2>轄區門牌包（台中市 29 區）</h2>
+        <h2>轄區門牌包（臺中市 29 區）</h2>
         <button id="closePackBtn" class="modal-close" type="button">✕</button>
       </div>
       <div class="modal-body">
-        <div class="hint">台中市門牌地址判讀、錯字修正與模糊搜尋模組。點選各區可預先快取離線門牌檔。</div>
+        <div class="hint">臺中市門牌地址判讀、錯字修正與模糊搜尋模組。點選各區可預先快取離線門牌檔。</div>
         <div class="row">
           <button id="downloadAllBtn" class="primary-btn" type="button" style="flex:1;">一鍵下載全部 29 區</button>
         </div>
@@ -238,22 +245,32 @@
   <div id="helpModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h2>台中水源查詢系統使用說明</h2>
+        <h2>臺中水源查詢系統使用說明</h2>
         <button id="closeHelpBtn" class="modal-close" type="button">✕</button>
       </div>
       <div class="modal-body">
         <div class="hint">1. 可使用「一鍵手機 GPS 定位查詢」、輸入門牌地址或貼上經緯度座標查詢周邊 500 公尺內最近消防栓（最多顯示 20 支）。</div>
         <div class="hint">2. 點擊下方消防栓卡片可於地圖定位，或直接點選 Google Maps / Waze 導航。</div>
+        <div class="hint" style="margin-top:4px;">系統設計 BY 臺南消防 保舜</div>
       </div>
     </div>
   </div>
 
   <footer>
-    系統設計 BY 保舜 ｜ 全體累計查詢：<span id="totalHits">--</span> 次 ｜ <a href="#" id="openHelpLink">使用說明</a>
+    <div class="footer-row">
+      <span>系統設計 BY 臺南消防 保舜</span>
+      <span>｜</span>
+      <span>全體累計查詢：<strong id="totalHits">--</strong> 次</span>
+      <span>｜</span>
+      <a href="#" id="openHelpLink">使用說明</a>
+    </div>
+    <div id="appMetaInfo" class="footer-meta">版本：v2.1.0 ｜ 資料更新：讀取中...</div>
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
+    const APP_VERSION = 'v2.1.0';
+    const DATA_CACHE_NAME = 'water-data-v2.0.3';
     const SEARCH_RADIUS_M = 500;
     const MAX_RESULTS = 20;
 
@@ -267,9 +284,11 @@
     ];
 
     let APP_CONFIG = {
-      city: '台中市',
-      title: '台中水源查詢',
+      city: '臺中市',
+      title: '臺中水源查詢',
       subtitle: '消防栓極速定位系統',
+      version: APP_VERSION,
+      updatedAt: '',
       defaultCenter: [24.1477, 120.6736],
       defaultDistrict: '西屯區',
       districts: TAICHUNG_DISTRICTS,
@@ -303,6 +322,34 @@
 
     const ROAD_TYPO_SAMPLES = ['臺灣大道', '文心路', '中正路', '東關路'];
 
+    function formatDateTime(dateObj) {
+      if (!(dateObj instanceof Date) || Number.isNaN(dateObj.getTime())) return '';
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${dateObj.getFullYear()}/${pad(dateObj.getMonth() + 1)}/${pad(dateObj.getDate())} ${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
+    }
+
+    async function renderAppMeta(lastModifiedHeader = '') {
+      const metaEl = document.getElementById('appMetaInfo');
+      if (!metaEl) return;
+      const version = APP_CONFIG.version || APP_VERSION;
+      let updatedStr = APP_CONFIG.updatedAt ? String(APP_CONFIG.updatedAt) : '';
+
+      if (!updatedStr && lastModifiedHeader) {
+        updatedStr = formatDateTime(new Date(lastModifiedHeader));
+      }
+      if (!updatedStr) {
+        try {
+          const res = await fetch('./data/hydrants.json', { method: 'HEAD', cache: 'no-cache' });
+          const lm = res.headers.get('Last-Modified');
+          if (lm) updatedStr = formatDateTime(new Date(lm));
+        } catch (_) {}
+      }
+
+      metaEl.textContent = updatedStr
+        ? `版本：${version} ｜ 資料更新：${updatedStr}`
+        : `版本：${version}`;
+    }
+
     function toHalfWidth(str) {
       return (str || '')
         .replace(/[\uFF01-\uFF5E]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
@@ -334,7 +381,7 @@
         if (wrong) s = s.split(wrong).join(right);
       }
       s = s.split('').map((ch) => TYPO_CHAR_MAP[ch] || ch).join('');
-      return chineseNumToArabic(s).replace(/^台中市/, '');
+      return chineseNumToArabic(s).replace(/^(?:台|臺)中市/, '');
     }
 
     function showStatus(msg, type = '') {
@@ -399,7 +446,7 @@
       const el = document.getElementById('totalHits');
       try {
         const sep = baseUrl.includes('?') ? '&' : '?';
-        const url = `${baseUrl}${sep}city=${encodeURIComponent(APP_CONFIG.city || '台中市')}&app=${encodeURIComponent(APP_CONFIG.title || '台中水源查詢')}&action=${increment ? 'hit' : 'get'}&_t=${Date.now()}`;
+        const url = `${baseUrl}${sep}city=${encodeURIComponent(APP_CONFIG.city || '臺中市')}&app=${encodeURIComponent(APP_CONFIG.title || '臺中水源查詢')}&action=${increment ? 'hit' : 'get'}&_t=${Date.now()}`;
         const resp = await fetch(url, { cache: 'no-cache' });
         const rawText = (await resp.text()).trim();
         let val = null;
@@ -476,7 +523,7 @@
     function renderCandidates(entries, dist) {
       const box = document.getElementById('candidatesBox');
       box.innerHTML = entries.map((entry) => {
-        const [addr, lat, lng] = entry;
+        const [addr] = entry;
         return `<button class="cand-btn" type="button">${dist}${addr}</button>`;
       }).join('');
       Array.from(box.children).forEach((btn, i) => {
@@ -498,7 +545,7 @@
       }
 
       const correctedRaw = correctAddress(raw);
-      const normInput = toHalfWidth(raw).replace(/\s+/g, '').replace(/^台中市/, '');
+      const normInput = toHalfWidth(raw).replace(/\s+/g, '').replace(/^(?:台|臺)中市/, '');
       const wasTypoFixed = correctedRaw !== normInput;
 
       let dist = sel.value;
@@ -587,7 +634,7 @@
     async function updateDistrictCacheBadges() {
       const grid = document.getElementById('distGrid');
       if (!('caches' in window)) return;
-      const cache = await caches.open('hydrant-addr-v3');
+      const cache = await caches.open(DATA_CACHE_NAME);
       for (const btn of grid.querySelectorAll('.dist-chip')) {
         const d = btn.dataset.dist;
         const hit = await cache.match(`./data/addr/${encodeURIComponent(d)}.json`);
@@ -645,8 +692,8 @@
         }
       } catch {}
 
-      document.title = APP_CONFIG.title || '台中水源查詢';
-      document.getElementById('appTitle').textContent = APP_CONFIG.title || '台中水源查詢';
+      document.title = APP_CONFIG.title || '臺中水源查詢';
+      document.getElementById('appTitle').textContent = APP_CONFIG.title || '臺中水源查詢';
       document.getElementById('appSub').textContent = APP_CONFIG.subtitle || '消防栓極速定位系統';
 
       const sel = document.getElementById('districtSelect');
@@ -656,15 +703,17 @@
 
     async function initApp() {
       await loadConfigAndApply();
+      renderAppMeta();
       initPackModal();
 
       const c = Array.isArray(APP_CONFIG.defaultCenter) && APP_CONFIG.defaultCenter.length === 2
         ? APP_CONFIG.defaultCenter
         : [24.1477, 120.6736];
-      renderMap(c[0], c[1], APP_CONFIG.title || '台中水源查詢', []);
+      renderMap(c[0], c[1], APP_CONFIG.title || '臺中水源查詢', []);
 
       try {
         const resp = await fetch('./data/hydrants.json');
+        renderAppMeta(resp.headers.get('Last-Modified') || '');
         hydrants = await resp.json();
         document.getElementById('dbCount').textContent = `${hydrants.length.toLocaleString()} 支`;
       } catch {
