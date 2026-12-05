@@ -18,113 +18,160 @@
       --muted: #9aa7bd;
       --accent: #ef4444;
       --accent-2: #0284c7;
+      --amber: #f59e0b;
       --green: #22c55e;
       --border: rgba(255,255,255,0.12);
-      --radius: 12px;
+      --radius: 14px;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0; min-height: 100dvh;
       background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", Roboto, sans-serif;
+      line-height: 1.45;
+      display: flex; flex-direction: column;
     }
     .topbar {
-      position: sticky; top: 0; z-index: 1000;
+      position: sticky; top: 0; z-index: 2000;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 14px; background: rgba(18, 24, 38, 0.95); backdrop-filter: blur(8px);
+      padding: 10px 14px; background: rgba(11, 15, 25, 0.96); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; background: rgba(255,255,255,0.05); }
-    .brand-title { font-size: 1rem; font-weight: 800; display: block; }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; object-fit: contain; background: rgba(255,255,255,0.05); flex-shrink: 0; }
+    .brand-title { font-size: 1.05rem; font-weight: 800; display: block; }
     .brand-sub { font-size: 0.72rem; color: var(--muted); display: block; }
-    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .pill {
-      font-size: 0.78rem; padding: 6px 10px; border-radius: 999px;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text); cursor: pointer;
+      font-size: 0.76rem; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .btn-pack {
+      background: var(--surface-2); color: #38bdf8;
+      border: 1px solid #0284c7; border-radius: 999px;
+      padding: 6px 11px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
     }
     .container {
       flex: 1; width: 100%; max-width: 680px; margin: 0 auto;
-      padding: 12px 14px 36px; display: flex; flex-direction: column; gap: 12px;
+      padding: 14px; display: flex; flex-direction: column; gap: 14px;
     }
     .gps-btn {
       width: 100%; padding: 15px; border: none; border-radius: var(--radius);
-      background: linear-gradient(135deg, #dc2626, #ef4444); color: #fff;
-      font-size: 1rem; font-weight: 800; cursor: pointer;
+      background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff;
+      font-size: 1.1rem; font-weight: 800; letter-spacing: 1px; cursor: pointer;
       display: flex; align-items: center; justify-content: center; gap: 10px;
-      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.35);
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.3);
     }
+    .gps-btn:active { transform: scale(0.98); }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 10px; display: flex; flex-direction: column; gap: 10px;
+      padding: 12px; display: flex; flex-direction: column; gap: 10px;
     }
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .tab-btn {
       padding: 10px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--muted); font-weight: 700; cursor: pointer;
+      background: var(--bg); color: var(--muted); font-size: 0.94rem; font-weight: 700; cursor: pointer;
     }
-    .tab-btn.active { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
+    .tab-btn.active { background: var(--surface-2); color: var(--text); border-color: #38bdf8; }
     .panel { display: none; flex-direction: column; gap: 10px; }
     .panel.active { display: flex; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; }
     select, input, textarea {
       background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px; font-size: 0.95rem; outline: none; font-family: inherit;
+      border-radius: 10px; padding: 12px; font-size: 0.96rem; outline: none; font-family: inherit;
     }
-    select { min-width: 120px; }
+    select:focus, input:focus, textarea:focus { border-color: #38bdf8; }
+    select { flex: 0 0 36%; min-width: 112px; }
     input, textarea { flex: 1; min-width: 180px; }
     .primary-btn {
       padding: 12px 16px; border: none; border-radius: 10px;
-      background: var(--accent-2); color: #fff; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+      background: #0284c7; color: #fff; font-weight: 800; font-size: 1rem; cursor: pointer;
     }
-    .hint { font-size: 0.78rem; color: var(--muted); line-height: 1.45; }
+    .hint { font-size: 0.8rem; color: var(--muted); line-height: 1.45; }
     .status-box {
       padding: 10px 12px; border-radius: 10px; background: var(--surface-2);
-      font-size: 0.85rem; color: var(--text); display: none;
+      border-left: 4px solid #38bdf8; font-size: 0.88rem; color: var(--text); display: none;
     }
     .status-box.show { display: block; }
-    .status-box.error { border-left: 4px solid var(--accent); }
+    .status-box.error { border-left-color: var(--accent); color: #fecaca; }
+    .status-box.warn { border-left-color: var(--amber); color: #fde68a; }
     .candidates { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; }
     .cand-btn {
       text-align: left; padding: 10px 12px; border-radius: 8px;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--text); cursor: pointer;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text); cursor: pointer;
     }
-    #map { width: 100%; height: 320px; border-radius: var(--radius); border: 1px solid var(--border); background: #0e1422; }
+    #map { width: 100%; height: 320px; border-radius: var(--radius); border: 1px solid var(--border); background: #0e1422; z-index: 1; }
     .map-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.78rem; color: var(--muted); padding: 0 2px; }
     .leg-item { display: inline-flex; align-items: center; gap: 5px; }
     .leg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-    .hyd-rank {
+
+    .h-pin {
       width: 26px; height: 26px; border-radius: 50%; color: #fff;
-      font-size: 0.8rem; font-weight: 800; display: flex; align-items: center; justify-content: center;
-      background: var(--accent); border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+      font-weight: 900; font-size: 12px; display: flex; align-items: center;
+      justify-content: center; border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
     }
-    .hyd-rank.t2 { background: #f97316; }
-    .hyd-rank.t3 { background: #0284c7; }
+    .pin-above { background: #dc2626; }
+    .pin-dual { background: #d97706; }
+    .pin-under { background: #0284c7; }
+
     .center-pin {
       width: 18px; height: 18px; border-radius: 50%; background: #22c55e;
-      border: 3px solid #fff; box-shadow: 0 0 12px rgba(34,197,94,0.85);
+      border: 3px solid #fff; box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.35);
     }
-    .result-meta { font-size: 0.85rem; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+
+    .popup-box { font-family: inherit; min-width: 190px; color: #0f172a; }
+    .popup-box strong { font-size: 0.95rem; }
+    .popup-meta { font-size: 0.82rem; color: #475569; margin: 4px 0 8px; }
+    .popup-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .popup-btns a {
+      text-decoration: none; text-align: center; padding: 6px;
+      border-radius: 6px; font-size: 0.8rem; font-weight: 700; color: #fff;
+    }
+    .popup-btns a.nav { background: #1d4ed8; }
+    .popup-btns a.pano { background: #334155; }
+
+    .result-header { display: flex; justify-content: space-between; align-items: baseline; padding: 0 2px; gap: 8px; }
+    .result-title { font-size: 0.98rem; font-weight: 800; color: #38bdf8; }
+    .result-meta { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+
     .hydrant-list { display: flex; flex-direction: column; gap: 10px; }
     .hyd-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 12px; display: flex; flex-direction: column; gap: 10px; cursor: pointer;
+      padding: 13px; display: flex; flex-direction: column; gap: 10px; cursor: pointer;
     }
+    .hyd-card:active { border-color: #38bdf8; }
     .h-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .h-title { font-size: 0.98rem; font-weight: 800; }
-    .h-dist { font-size: 0.95rem; font-weight: 800; color: #38bdf8; white-space: nowrap; }
-    .h-sub { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
-    .h-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .nav-btn {
-      text-decoration: none; text-align: center; padding: 10px 8px;
-      border-radius: 10px; font-size: 0.9rem; font-weight: 800; color: #fff;
+    .h-left { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .h-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .rank { font-size: 0.8rem; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: var(--surface-2); color: var(--muted); }
+    .type-badge { font-size: 0.84rem; font-weight: 800; padding: 3px 9px; border-radius: 6px; }
+    .type-above { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
+    .type-above-dual { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.55); }
+    .type-under { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); }
+
+    .h-road { font-size: 1.02rem; font-weight: 700; word-break: break-all; }
+    .h-coord { font-size: 0.78rem; color: var(--muted); }
+    .h-right { text-align: right; flex-shrink: 0; }
+    .h-dist { font-size: 1.38rem; font-weight: 900; color: var(--green); line-height: 1.1; }
+    .h-dist small { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-left: 2px; }
+    .h-dir {
+      margin-top: 4px; display: inline-block; font-size: 0.84rem; font-weight: 700;
+      padding: 2px 8px; border-radius: 6px; background: var(--bg); border: 1px solid var(--border);
     }
-    .nav-google { background: #1d4ed8; }
-    .nav-waze { background: #0f766e; }
+
+    .h-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .act-btn {
+      text-decoration: none; text-align: center; padding: 10px 8px;
+      border-radius: 10px; font-size: 0.9rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .act-nav { background: #1d4ed8; color: #fff; }
+    .act-pano { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.7);
-      z-index: 2000; display: none; align-items: flex-end; justify-content: center;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.78);
+      z-index: 3000; display: none; align-items: flex-end; justify-content: center;
     }
     .modal-backdrop.open { display: flex; }
     .modal-sheet {
@@ -136,33 +183,35 @@
       display: flex; justify-content: space-between; align-items: center;
       padding: 14px 16px; border-bottom: 1px solid var(--border);
     }
+    .modal-head h2 { margin: 0; font-size: 1.05rem; }
     .modal-close {
-      width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2);
-      color: var(--text); border: 1px solid var(--border); cursor: pointer; font-weight: 800;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 12px; cursor: pointer; font-weight: 700;
     }
     .modal-body { padding: 14px 16px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
     .dist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .dist-chip {
       padding: 10px 6px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); font-size: 0.84rem; cursor: pointer; text-align: center;
+      background: var(--bg); color: var(--muted); font-size: 0.86rem; font-weight: 700;
+      cursor: pointer; text-align: center;
     }
-    .dist-chip.cached { border-color: var(--green); color: #86efac; }
+    .dist-chip.cached { border-color: var(--green); background: rgba(34, 197, 94, 0.12); color: var(--text); }
     .progress-bar { width: 100%; height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; background: var(--green); transition: width 0.2s; }
     footer {
-      border-top: 1px solid var(--border); margin-top: 16px; padding: 14px 14px 24px;
-      text-align: center; font-size: 0.8rem; color: var(--muted);
+      border-top: 1px solid var(--border); margin-top: 16px; padding: 16px 14px 26px;
+      text-align: center; font-size: 0.82rem; color: var(--muted);
       display: flex; flex-direction: column; align-items: center; gap: 6px;
     }
     .footer-row {
       display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px;
     }
     .footer-meta {
-      font-size: 0.75rem; color: var(--muted); opacity: 0.88;
+      font-size: 0.76rem; color: var(--muted); opacity: 0.88;
     }
     footer a, .footer-link-btn {
       background: none; border: none; padding: 0; color: #38bdf8;
-      text-decoration: none; font-weight: 700; font-size: 0.8rem; cursor: pointer;
+      text-decoration: underline; font-weight: 700; font-size: 0.82rem; cursor: pointer;
     }
   </style>
 </head>
@@ -177,12 +226,19 @@
     </div>
     <div class="top-actions">
       <span id="dbCount" class="pill">載入中...</span>
-      <button id="openPackBtn" class="pill" type="button">轄區門牌包</button>
+      <button id="openPackBtn" class="btn-pack" type="button">轄區門牌包</button>
     </div>
   </header>
 
   <main class="container">
-    <button id="gpsBtn" class="gps-btn" type="button">一鍵手機 GPS 定位查詢</button>
+    <button id="gpsBtn" class="gps-btn" type="button">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M12 2v3m0 14v3M2 12h3m14 0h3"></path>
+        <circle cx="12" cy="12" r="8"></circle>
+      </svg>
+      一鍵手機 GPS 定位查詢
+    </button>
 
     <section class="card">
       <div class="tabs">
@@ -215,24 +271,26 @@
       <div id="map"></div>
       <div class="map-legend">
         <span class="leg-item"><i class="leg-dot" style="background:#22c55e;"></i>查詢點</span>
-        <span class="leg-item"><i class="leg-dot" style="background:#ef4444;"></i>地上單口</span>
-        <span class="leg-item"><i class="leg-dot" style="background:#f97316;"></i>地上雙口</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#dc2626;"></i>地上單口</span>
+        <span class="leg-item"><i class="leg-dot" style="background:#d97706;"></i>地上雙口</span>
         <span class="leg-item"><i class="leg-dot" style="background:#0284c7;"></i>地下式</span>
+        <span class="leg-item" style="margin-left:auto;">點擊下方卡片可連動地圖</span>
       </div>
     </section>
 
-    <div class="result-meta">
-      <span id="resultMeta">尚未查詢</span>
-      <span id="radiusLabel">搜尋半徑：500m（最多 20 筆）</span>
+    <div id="resultHeader" class="result-header" style="display:none;">
+      <div id="resultTitle" class="result-title"></div>
+      <div id="resultMeta" class="result-meta"></div>
     </div>
+
     <div id="hydrantList" class="hydrant-list"></div>
   </main>
 
   <div id="packModal" class="modal-backdrop" aria-hidden="true">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h2>轄區門牌包（臺中市 29 區）</h2>
-        <button id="closePackBtn" class="modal-close" type="button">✕</button>
+        <h2 id="packModalTitle">轄區門牌包（臺中市 29 區）</h2>
+        <button id="closePackBtn" class="modal-close" type="button">關閉</button>
       </div>
       <div class="modal-body">
         <div class="hint">臺中市門牌地址判讀、錯字修正與模糊搜尋模組。點選各區可預先快取離線門牌檔。</div>
@@ -249,7 +307,7 @@
     <div class="modal-sheet">
       <div class="modal-head">
         <h2>系統建議與圖資回報</h2>
-        <button id="closeSuggestBtn" class="modal-close" type="button">✕</button>
+        <button id="closeSuggestBtn" class="modal-close" type="button">關閉</button>
       </div>
       <div class="modal-body">
         <div class="hint">歡迎回報缺栓、門牌偏差、錯字或操作建議（系統設計 BY 臺南消防 保舜）。</div>
@@ -265,11 +323,11 @@
     <div class="modal-sheet">
       <div class="modal-head">
         <h2>臺中水源查詢系統使用說明</h2>
-        <button id="closeHelpBtn" class="modal-close" type="button">✕</button>
+        <button id="closeHelpBtn" class="modal-close" type="button">關閉</button>
       </div>
       <div class="modal-body">
         <div class="hint">1. 可使用「一鍵手機 GPS 定位查詢」、輸入門牌地址或貼上經緯度座標查詢周邊 500 公尺內最近消防栓（最多顯示 20 支）。</div>
-        <div class="hint">2. 點擊下方消防栓卡片可於地圖定位，或直接點選 Google Maps / Waze 導航。</div>
+        <div class="hint">2. 點擊下方消防栓卡片可於地圖定位，或直接點選「導航前往」與「360° 街景」。</div>
         <div class="hint" style="margin-top:4px;">系統設計 BY 臺南消防 保舜</div>
       </div>
     </div>
@@ -304,6 +362,22 @@
       '清水區', '大甲區', '外埔區', '大安區'
     ];
 
+    const HYDRANT_TYPES = {
+      '0': { label: '地上式(單口)', cls: 'type-above', pin: 'pin-above' },
+      '1': { label: '地上打倒安全式(單口)', cls: 'type-above', pin: 'pin-above' },
+      '2': { label: '地上式(雙口)', cls: 'type-above-dual', pin: 'pin-dual' },
+      '3': { label: '地上打倒安全式(雙口)', cls: 'type-above-dual', pin: 'pin-dual' },
+      '4': { label: '地下式(單口)', cls: 'type-under', pin: 'pin-under' },
+      '5': { label: '地下式(雙口)', cls: 'type-under', pin: 'pin-under' }
+    };
+
+    const COMPASS_8 = [
+      { name: '北', arrow: '↑' }, { name: '東北', arrow: '↗' },
+      { name: '東', arrow: '→' }, { name: '東南', arrow: '↘' },
+      { name: '南', arrow: '↓' }, { name: '西南', arrow: '↙' },
+      { name: '西', arrow: '←' }, { name: '西北', arrow: '↖' }
+    ];
+
     let APP_CONFIG = {
       city: '臺中市',
       title: '臺中水源查詢',
@@ -321,6 +395,7 @@
     let hydrants = [];
     const addrCache = new Map();
     let map, hydLayer, markerLayer;
+    let hydrantMarkers = [];
 
     const nlscEmap = L.tileLayer('https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}', {
       maxZoom: 19,
@@ -342,6 +417,12 @@
     };
 
     const ROAD_TYPO_SAMPLES = ['臺灣大道', '文心路', '中正路', '東關路'];
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
 
     function formatDateTime(dateObj) {
       if (!(dateObj instanceof Date) || Number.isNaN(dateObj.getTime())) return '';
@@ -427,7 +508,22 @@
       return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
-    function renderMap(centerLat, centerLng, label, list) {
+    function getCompass(lat1, lng1, lat2, lng2) {
+      const rad = Math.PI / 180, dLng = (lng2 - lng1) * rad;
+      const y = Math.sin(dLng) * Math.cos(lat2 * rad);
+      const x = Math.cos(lat1 * rad) * Math.sin(lat2 * rad) - Math.sin(lat1 * rad) * Math.cos(lat2 * rad) * Math.cos(dLng);
+      return COMPASS_8[Math.round(((Math.atan2(y, x) * 180 / Math.PI + 360) % 360) / 45) % 8];
+    }
+
+    function buildNavUrl(lat, lng) {
+      return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`;
+    }
+
+    function buildPanoUrl(lat, lng) {
+      return `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${lat},${lng}`;
+    }
+
+    function renderMap(centerLat, centerLng, label, items) {
       if (!map) {
         const initCenter = Array.isArray(APP_CONFIG.defaultCenter) && APP_CONFIG.defaultCenter.length === 2
           ? APP_CONFIG.defaultCenter
@@ -440,24 +536,38 @@
       map.setView([centerLat, centerLng], 16);
       hydLayer.clearLayers();
       markerLayer.clearLayers();
+      hydrantMarkers = [];
 
       const centerIcon = L.divIcon({ className: '', html: '<div class="center-pin"></div>', iconSize: [18, 18], iconAnchor: [9, 9] });
       L.marker([centerLat, centerLng], { icon: centerIcon, zIndexOffset: 500 })
-        .bindPopup(`<b>${label}</b>`)
+        .bindPopup(`<div class="popup-box"><strong>查詢點</strong><div class="popup-meta">${escapeHtml(label)}</div></div>`)
         .addTo(markerLayer);
 
-      list.forEach((item, idx) => {
-        const [hid, hLat, hLng, hType, nearAddr] = item.hydrant;
-        const tCls = hType === '2' ? 't2' : (hType === '3' ? 't3' : '');
+      items.forEach((item, idx) => {
+        const [, hLat, hLng, hType, nearAddr] = item.hydrant;
+        const t = HYDRANT_TYPES[String(hType)] || { label: `型式 ${hType}`, pin: 'pin-above' };
+        const navUrl = buildNavUrl(hLat, hLng);
+        const panoUrl = buildPanoUrl(hLat, hLng);
+
         const icon = L.divIcon({
           className: '',
-          html: `<div class="hyd-rank ${tCls}">${idx + 1}</div>`,
+          html: `<div class="h-pin ${t.pin}">${idx + 1}</div>`,
           iconSize: [26, 26],
           iconAnchor: [13, 13]
         });
-        L.marker([hLat, hLng], { icon })
-          .bindPopup(`<b>#${idx + 1} ${hid}</b><br>距離：<b>${Math.round(item.distance)}m</b><br>鄰近：${nearAddr || '無'}`)
+        const marker = L.marker([hLat, hLng], { icon })
+          .bindPopup(`
+            <div class="popup-box">
+              <strong>#${idx + 1} ${escapeHtml(t.label)}</strong>
+              <div class="popup-meta">${escapeHtml(nearAddr || '臺中市消防栓')}<br>${Math.round(item.distance)}m（${item.compass.arrow} ${item.compass.name}）</div>
+              <div class="popup-btns">
+                <a class="nav" href="${navUrl}" target="_blank" rel="noopener">導航前往</a>
+                <a class="pano" href="${panoUrl}" target="_blank" rel="noopener">360° 街景</a>
+              </div>
+            </div>
+          `)
           .addTo(hydLayer);
+        hydrantMarkers.push(marker);
       });
     }
 
@@ -529,7 +639,13 @@
       const found = [];
       for (const h of hydrants) {
         const d = distMeters(centerLat, centerLng, h[1], h[2]);
-        if (d <= SEARCH_RADIUS_M) found.push({ hydrant: h, distance: d });
+        if (d <= SEARCH_RADIUS_M) {
+          found.push({
+            hydrant: h,
+            distance: d,
+            compass: getCompass(centerLat, centerLng, h[1], h[2])
+          });
+        }
       }
       found.sort((a, b) => a.distance - b.distance);
       const top = found.slice(0, MAX_RESULTS);
@@ -537,9 +653,14 @@
       renderMap(centerLat, centerLng, label, top);
       refreshCounter(true);
 
-      const meta = document.getElementById('resultMeta');
+      const headerEl = document.getElementById('resultHeader');
+      const titleEl = document.getElementById('resultTitle');
+      const metaEl = document.getElementById('resultMeta');
       const listEl = document.getElementById('hydrantList');
-      meta.textContent = `${SEARCH_RADIUS_M}m 內共 ${found.length} 支（顯示 ${top.length} 支）`;
+
+      headerEl.style.display = 'flex';
+      titleEl.textContent = label;
+      metaEl.textContent = `${SEARCH_RADIUS_M}m 內共 ${found.length} 支（顯示 ${top.length} 支）`;
 
       if (!top.length) {
         listEl.innerHTML = `<div class="card"><div class="hint">方圓 ${SEARCH_RADIUS_M} 公尺內查無消防栓資料。</div></div>`;
@@ -547,31 +668,48 @@
       }
 
       listEl.innerHTML = top.map((item, idx) => {
-        const [hid, hLat, hLng, hType, nearAddr] = item.hydrant;
+        const [, hLat, hLng, hType, nearAddr] = item.hydrant;
+        const t = HYDRANT_TYPES[String(hType)] || { label: `型式 ${hType}`, cls: 'type-above' };
         const dInt = Math.round(item.distance);
-        const gUrl = `https://www.google.com/maps/dir/?api=1&destination=${hLat},${hLng}`;
-        const wUrl = `https://waze.com/ul?ll=${hLat},${hLng}&navigate=yes`;
+        const navUrl = buildNavUrl(hLat, hLng);
+        const panoUrl = buildPanoUrl(hLat, hLng);
         return `
-          <div class="hyd-card" onclick="focusHydrant(${hLat}, ${hLng})">
+          <article class="hyd-card" data-idx="${idx}">
             <div class="h-top">
-              <div>
-                <div class="h-title">#${idx + 1} 消防栓（${hid}）</div>
-                <div class="h-sub">類型：${hType || '-'} ｜ 鄰近：${nearAddr || '未配對'}</div>
+              <div class="h-left">
+                <div class="h-badges">
+                  <span class="rank">#${idx + 1}</span>
+                  <span class="type-badge ${t.cls}">${escapeHtml(t.label)}</span>
+                </div>
+                <div class="h-road">${escapeHtml(nearAddr || '臺中市消防栓')}</div>
+                <div class="h-coord">座標：${Number(hLat).toFixed(5)}, ${Number(hLng).toFixed(5)}</div>
               </div>
-              <div class="h-dist">${dInt} m</div>
+              <div class="h-right">
+                <div class="h-dist">${dInt}<small>m</small></div>
+                <div class="h-dir">${item.compass.arrow} ${item.compass.name}</div>
+              </div>
             </div>
-            <div class="h-actions" onclick="event.stopPropagation()">
-              <a class="nav-btn nav-google" href="${gUrl}" target="_blank" rel="noopener">Google 導航</a>
-              <a class="nav-btn nav-waze" href="${wUrl}" target="_blank" rel="noopener">Waze 導航</a>
+            <div class="h-actions">
+              <a class="act-btn act-nav" href="${navUrl}" target="_blank" rel="noopener">導航前往</a>
+              <a class="act-btn act-pano" href="${panoUrl}" target="_blank" rel="noopener">360° 街景</a>
             </div>
-          </div>
+          </article>
         `;
       }).join('');
-    }
 
-    window.focusHydrant = function(lat, lng) {
-      if (map) map.setView([lat, lng], 18);
-    };
+      listEl.querySelectorAll('.hyd-card').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          const idx = Number(card.dataset.idx);
+          const marker = hydrantMarkers[idx];
+          if (marker && map) {
+            document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            map.setView(marker.getLatLng(), 18, { animate: true });
+            marker.openPopup();
+          }
+        });
+      });
+    }
 
     async function loadDistrict(dist) {
       if (addrCache.has(dist)) return addrCache.get(dist);
@@ -586,7 +724,7 @@
       const box = document.getElementById('candidatesBox');
       box.innerHTML = entries.map((entry) => {
         const [addr] = entry;
-        return `<button class="cand-btn" type="button">${dist}${addr}</button>`;
+        return `<button class="cand-btn" type="button">${escapeHtml(dist)}${escapeHtml(addr)}</button>`;
       }).join('');
       Array.from(box.children).forEach((btn, i) => {
         btn.addEventListener('click', () => {
@@ -757,6 +895,8 @@
       document.title = APP_CONFIG.title || '臺中水源查詢';
       document.getElementById('appTitle').textContent = APP_CONFIG.title || '臺中水源查詢';
       document.getElementById('appSub').textContent = APP_CONFIG.subtitle || '消防栓極速定位系統';
+      document.getElementById('packModalTitle').textContent = `轄區門牌包（${APP_CONFIG.city || '臺中市'} ${DISTRICTS.length} 區）`;
+      document.getElementById('downloadAllBtn').textContent = `一鍵下載全部 ${DISTRICTS.length} 區`;
 
       const sel = document.getElementById('districtSelect');
       sel.innerHTML = DISTRICTS.map((d) => `<option value="${d}">${d}</option>`).join('');
