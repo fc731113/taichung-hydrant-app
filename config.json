@@ -1,14 +1,18 @@
 {
+  "cityCode": "tc",
   "city": "臺中市",
   "title": "臺中水源查詢",
   "subtitle": "消防栓極速定位系統",
-  "version": "v2.1.0",
-  "updatedAt": "2026/12/04",
+  "version": "v2.2.0",
+  "updatedAt": "2026/12/07",
   "defaultCenter": [
     24.1477,
     120.6736
   ],
+  "defaultZoom": 13,
   "defaultDistrict": "西屯區",
+  "searchRadiusMeters": 500,
+  "maxResults": 15,
   "districts": [
     "中區",
     "東區",
@@ -40,11 +44,133 @@
     "外埔區",
     "大安區"
   ],
+  "dataFiles": {
+    "hydrants": "data/hydrants.json",
+    "addrDir": "data/addr/"
+  },
   "counterUrl": "https://script.google.com/macros/s/AKfycbxKVrtzLM1rvpBSJMIniZWxivydTqd8aLaLf_iPQqoXkAdbPXXEA0ZWJYwP-f9IQFeSyw/exec",
   "typoPhraseMap": [
     [
       "台",
       "臺"
+    ],
+    [
+      "豐原市",
+      "豐原區"
+    ],
+    [
+      "大里市",
+      "大里區"
+    ],
+    [
+      "太平市",
+      "太平區"
+    ],
+    [
+      "東勢鎮",
+      "東勢區"
+    ],
+    [
+      "沙鹿鎮",
+      "沙鹿區"
+    ],
+    [
+      "梧棲鎮",
+      "梧棲區"
+    ],
+    [
+      "清水鎮",
+      "清水區"
+    ],
+    [
+      "大甲鎮",
+      "大甲區"
+    ],
+    [
+      "霧峰鄉",
+      "霧峰區"
+    ],
+    [
+      "烏日鄉",
+      "烏日區"
+    ],
+    [
+      "后里鄉",
+      "后里區"
+    ],
+    [
+      "石岡鄉",
+      "石岡區"
+    ],
+    [
+      "新社鄉",
+      "新社區"
+    ],
+    [
+      "潭子鄉",
+      "潭子區"
+    ],
+    [
+      "大雅鄉",
+      "大雅區"
+    ],
+    [
+      "神岡鄉",
+      "神岡區"
+    ],
+    [
+      "大肚鄉",
+      "大肚區"
+    ],
+    [
+      "龍井鄉",
+      "龍井區"
+    ],
+    [
+      "外埔鄉",
+      "外埔區"
+    ],
+    [
+      "大安鄉",
+      "大安區"
     ]
-  ]
+  ],
+  "hydrantTypes": {
+    "0": {
+      "label": "地上式單口",
+      "shortLabel": "地上單口",
+      "color": "#ef4444",
+      "group": "above"
+    },
+    "1": {
+      "label": "地上打倒安全式單口",
+      "shortLabel": "防撞單口",
+      "color": "#f97316",
+      "group": "above"
+    },
+    "2": {
+      "label": "地上式雙口",
+      "shortLabel": "地上雙口",
+      "color": "#eab308",
+      "group": "above"
+    },
+    "3": {
+      "label": "地上打倒安全式雙口",
+      "shortLabel": "防撞雙口",
+      "color": "#f59e0b",
+      "group": "above"
+    },
+    "4": {
+      "label": "地下式單口",
+      "shortLabel": "地下單口",
+      "color": "#3b82f6",
+      "group": "below"
+    },
+    "5": {
+      "label": "地下式雙口",
+      "shortLabel": "地下雙口",
+      "color": "#2563eb",
+      "group": "below"
+    }
+  }
 }
