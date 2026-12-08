@@ -3,8 +3,8 @@
   "city": "臺中市",
   "title": "臺中水源查詢",
   "subtitle": "消防栓極速定位系統",
-  "version": "v2.2.0",
-  "updatedAt": "2026/12/07",
+  "version": "v3.1.0-std",
+  "updatedAt": "2026/12/08",
   "defaultCenter": [
     24.1477,
     120.6736
@@ -172,5 +172,9 @@
       "color": "#2563eb",
       "group": "below"
     }
-  }
+  },
+  "cityPrefixes": [
+    "臺中市",
+    "台中市"
+  ]
 }
