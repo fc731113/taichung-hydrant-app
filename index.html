@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0b0f19" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="雙北水源查詢" />
+  <meta name="apple-mobile-web-app-title" content="臺中水源查詢" />
   <title>消防栓水源查詢系統</title>
 
   <link rel="manifest" href="./manifest.json" />
@@ -306,7 +306,7 @@
   <div class="brand">
     <img class="unit-logo" src="./assets/unit-logo.png" alt="單位圖示" onerror="this.style.display='none'" />
     <div class="brand-text">
-      <span id="brandTitle" class="brand-title">雙北水源查詢</span>
+      <span id="brandTitle" class="brand-title">臺中水源查詢</span>
       <span id="brandSub" class="brand-sub">消防栓極速定位系統</span>
     </div>
   </div>
@@ -335,7 +335,7 @@
     <div id="panel-addr" class="panel active">
       <div class="row">
         <select id="districtSelect" aria-label="選擇行政區" style="flex: 0 0 38%;"></select>
-        <input id="addrInput" type="text" placeholder="輸入路街巷弄與門牌號碼，例：北新路三段200號" autocomplete="off" />
+        <input id="addrInput" type="text" placeholder="例：西屯區臺灣大道三段99號 或 北區三民路三段11號" autocomplete="off" />
       </div>
       <button id="addrSearchBtn" class="btn-search" type="button">查詢門牌周邊水源</button>
       <div class="hint">支援自動辨識行政區、語音/常見錯字自動修正與國字數字轉換。</div>
@@ -381,6 +381,9 @@
     <button id="openSuggestBtn" class="link-btn" type="button">系統建議</button>
   </div>
   <div id="appMetaInfo" class="footer-meta">版本：v3.1.0-std ｜ 資料更新：讀取中...</div>
+  <!-- FOOTER_LEGAL_NOTE_START -->
+  <div class="footer-legal-note" style="font-size:0.74rem;line-height:1.5;color:var(--muted);opacity:0.85;">資料來源：台水／北水／政府開放資料・僅供參考</div>
+  <!-- FOOTER_LEGAL_NOTE_END -->
 </footer>
 
 <div id="suggestModal" class="modal-backdrop">
@@ -391,7 +394,7 @@
     </div>
     <div class="modal-body">
       <div class="hint">歡迎回報缺栓、門牌偏差、錯字或操作建議（系統設計 BY 臺南消防 保舜）。</div>
-      <input id="suggestSender" type="text" placeholder="單位／稱呼（選填，例：雙北分隊／外勤人員）" autocomplete="off" />
+      <input id="suggestSender" type="text" placeholder="單位／稱呼（選填，例：臺中分隊／外勤人員）" autocomplete="off" />
       <textarea id="suggestText" rows="4" placeholder="請輸入建議內容或問題描述..."></textarea>
       <button id="submitSuggestBtn" class="btn-search" type="button">送出建議</button>
       <div id="suggestMsg" class="hint"></div>
@@ -409,7 +412,7 @@
       <div class="guide-banner">
         <img src="./assets/unit-logo.png" alt="單位圖示" onerror="this.style.display='none'" />
         <div>
-          <div id="guideTitle" style="font-weight:800;font-size:0.98rem;">雙北水源查詢</div>
+          <div id="guideTitle" style="font-weight:800;font-size:0.98rem;">臺中水源查詢</div>
           <div style="font-size:0.8rem;color:var(--muted);">系統設計 BY 臺南消防 保舜</div>
         </div>
       </div>
@@ -443,6 +446,13 @@
           <li><strong>地圖連動與底圖</strong>：點選下方消防栓卡片會自動放大並置中該標記；地圖右上角可切換「臺灣通用地圖」、「OpenStreetMap」與「衛星影像」。</li>
         </ul>
       </div>
+
+      <!-- LEGAL_DISCLAIMER_START -->
+      <div class="legal-disclaimer" style="padding:11px 12px;border-radius:12px;background:rgba(148,163,184,0.10);border:1px solid var(--border);font-size:0.78rem;line-height:1.65;color:var(--muted);text-align:left;">
+        <div style="font-weight:800;color:var(--text);margin-bottom:4px;font-size:0.84rem;">資料來源與免責聲明</div>
+        <div>本系統彙整自台灣自來水公司、臺北自來水事業處及各縣市政府資料開放平臺之公開圖資（依政府資料開放授權條款使用），部分園區門牌輔助資料來源為 OpenStreetMap（© OpenStreetMap contributors，依 ODbL 授權），底圖圖資由內政部國土測繪中心與 OpenStreetMap 提供。本系統為個人開發之輔助查詢工具，資料更新可能存在時間差，僅供救災與防災參考，實際消防栓位置、型式與堪用狀態悉以現場及各主管機關最新公告為準。</div>
+      </div>
+      <!-- LEGAL_DISCLAIMER_END -->
 
       <button id="guideDoneBtn" class="btn-guide-done" type="button">開始使用（之後不再自動顯示）</button>
     </div>
@@ -510,16 +520,17 @@
   };
 
   let CONFIG = {
-    city: '雙北',
-    title: '雙北水源查詢',
+    city: '臺中市',
+    title: '臺中水源查詢',
     subtitle: '消防栓極速定位系統',
     version: APP_VERSION,
     updatedAt: '',
-    defaultCenter: [25.033, 121.517],
-    defaultDistrict: '板橋區',
-    districts: [],
+    cityPrefixes: ['臺中市', '台中市'],
+    defaultCenter: [24.1477, 120.6736],
+    defaultDistrict: '西屯區',
+    districts: ['中區', '東區', '南區', '西區', '北區', '北屯區', '西屯區', '南屯區', '太平區', '大里區', '霧峰區', '烏日區', '豐原區', '后里區', '石岡區', '東勢區', '和平區', '新社區', '潭子區', '大雅區', '神岡區', '大肚區', '沙鹿區', '龍井區', '梧棲區', '清水區', '大甲區', '外埔區', '大安區'],
     counterUrl: DEFAULT_COUNTER_URL,
-    typoPhraseMap: []
+    typoPhraseMap: [['台', '臺']]
   };
 
   function globalCountCacheKey() {
@@ -723,10 +734,10 @@
   }
 
   function applyConfigToUI() {
-    document.title = CONFIG.title || '雙北水源查詢';
-    $('brandTitle').textContent = CONFIG.title || '雙北水源查詢';
+    document.title = CONFIG.title || '臺中水源查詢';
+    $('brandTitle').textContent = CONFIG.title || '臺中水源查詢';
     $('brandSub').textContent = CONFIG.subtitle || '消防栓極速定位系統';
-    $('guideTitle').textContent = CONFIG.title || '雙北水源查詢';
+    $('guideTitle').textContent = CONFIG.title || '臺中水源查詢';
     $('packModalTitle').textContent = `轄區門牌包（${CONFIG.city || ''} ${CONFIG.districts.length} 區）`;
     $('downloadAllBtn').textContent = `下載全部 ${CONFIG.districts.length} 區`;
 
@@ -794,7 +805,7 @@
     if (map || typeof L === 'undefined') return;
     const center = Array.isArray(CONFIG.defaultCenter) && CONFIG.defaultCenter.length === 2
       ? CONFIG.defaultCenter
-      : [25.033, 121.517];
+      : [24.1477, 120.6736];
 
     const nlscEmap = L.tileLayer(
       'https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}',
@@ -967,7 +978,7 @@
     try {
       const qs = new URLSearchParams({
         action: 'suggest',
-        city: CONFIG.city || '雙北',
+        city: CONFIG.city || '臺中市',
         version: CONFIG.version || APP_VERSION,
         sender,
         message,

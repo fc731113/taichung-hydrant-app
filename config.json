@@ -4,7 +4,11 @@
   "title": "臺中水源查詢",
   "subtitle": "消防栓極速定位系統",
   "version": "v3.1.0-std",
-  "updatedAt": "2026/12/08",
+  "updatedAt": "2026/12/09",
+  "cityPrefixes": [
+    "臺中市",
+    "台中市"
+  ],
   "defaultCenter": [
     24.1477,
     120.6736
@@ -12,7 +16,7 @@
   "defaultZoom": 13,
   "defaultDistrict": "西屯區",
   "searchRadiusMeters": 500,
-  "maxResults": 15,
+  "maxResults": 25,
   "districts": [
     "中區",
     "東區",
@@ -172,9 +176,5 @@
       "color": "#2563eb",
       "group": "below"
     }
-  },
-  "cityPrefixes": [
-    "臺中市",
-    "台中市"
-  ]
+  }
 }
