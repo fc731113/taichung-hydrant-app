@@ -1,6 +1,6 @@
 {
-  "name": "台中水源查詢",
-  "short_name": "台中水源",
+  "name": "臺中消防栓查詢",
+  "short_name": "臺中消防栓",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0b0f19",
